@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<xrgb>
+  <models type="rgb_effects">
+    <model StringType="RGB Nodes" Antialias="1" PixelSize="2" Transparency="0" LayoutGroup="Default" Controller="No Controller" versionNumber="7" DisplayAs="Horiz Matrix" parm1="20" parm2="20" parm3="1" StartSide="B" Dir="L" StartChannel="1" WorldPosX="0" WorldPosY="0" WorldPosZ="0" ScaleX="1" ScaleY="1" ScaleZ="1" name="Matrix" />
+    <model StringType="RGB Nodes" Antialias="1" PixelSize="2" Transparency="0" LayoutGroup="Default" Controller="No Controller" versionNumber="7" DisplayAs="Single Line" parm1="1" parm2="50" parm3="1" StartSide="B" Dir="L" StartChannel="1201" WorldPosX="0" WorldPosY="-200" WorldPosZ="0" X2="200" Y2="0" Z2="0" name="Line" />
+    <model StringType="RGB Nodes" Antialias="1" PixelSize="2" Transparency="0" LayoutGroup="Default" Controller="No Controller" versionNumber="7" DisplayAs="Tree 360" parm1="16" parm2="20" parm3="1" StartSide="B" Dir="L" TreeBottomTopRatio="6.0" TreePerspective="0.2" StartChannel="1351" WorldPosX="300" WorldPosY="0" WorldPosZ="0" ScaleX="1" ScaleY="1" ScaleZ="1" name="Tree" />
+  </models>
+  <effects version="0007" />
+  <palettes />
+  <views />
+  <perspectives />
+  <settings />
+</xrgb>
