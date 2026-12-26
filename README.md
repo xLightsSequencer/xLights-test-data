@@ -21,5 +21,6 @@ Run the render tests from an xLights checkout:
 ## Shows
 
 - `basic` – three tiny models (20x20 matrix, 50-node line, 16x20 tree), one
-  sequence per effect, plus layer-blend, canvas-effect and transition sequences.
+  sequence per effect, plus layer-blend, canvas-effect, transition and layer blur
+  sequences.
   2 seconds at 50 ms per sequence.

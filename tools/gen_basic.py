@@ -133,6 +133,26 @@ def main():
                   f"T_CHOICE_In_Transition_Type={t},T_CHOICE_Out_Transition_Type={t},"
                   "T_TEXTCTRL_Fadein=0.50,T_TEXTCTRL_Fadeout=0.50")
         open(os.path.join(OUT, f"transition_{fname(t)}.xsq"), "w").write(s.xml())
+    # Layer blur. Marquee leaves gaps between its bands, so the blur spreads both
+    # colour and alpha. Blur 2, and any blur on a buffer 6 pixels or less on one
+    # side (the line, and the 20x5 / 16x5 sub-buffers), is an integer window sum;
+    # other blurs use a separate floating point path (blur_large).
+    narrow = ",B_CUSTOM_SubBuffer=0.00x0.00x100.00x25.00"
+    blurs = [("blur_2", "Marquee", "B_SLIDER_Blur=2", "")]
+    for b in (3, 4, 8):
+        blurs.append((f"blur_{b}_narrow", "Marquee", f"B_SLIDER_Blur={b}", narrow))
+    # A persistent layer blurs its own output again on every frame, so an
+    # off-centre window would drift.
+    blurs.append(("blur_2_persistent", "Curtain", "B_SLIDER_Blur=2,T_CHECKBOX_OverlayBkg=1", ""))
+    for name, e, settings, sub in blurs:
+        s = Seq(f"{name.replace('_', ' ')} on {e}")
+        for m, _ in MODELS:
+            s.add(m, 0, e, settings + (sub if m != "Line" else "") + ",T_CHOICE_LayerMethod=Normal")
+        open(os.path.join(OUT, f"{name}.xsq"), "w").write(s.xml())
+    s = Seq("blur large on Marquee")
+    for m in ("Matrix", "Tree"):
+        s.add(m, 0, "Marquee", "B_SLIDER_Blur=8,T_CHOICE_LayerMethod=Normal")
+    open(os.path.join(OUT, "blur_large.xsq"), "w").write(s.xml())
 
 if __name__ == "__main__":
     main()
